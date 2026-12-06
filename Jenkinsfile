@@ -1,8 +1,5 @@
 pipeline {
     agent any
-    tools {
-        scanner 'SonarScanner'
-    }
     stages {
         stage('Checkout') {
             steps {
@@ -12,7 +9,10 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh 'sonar-scanner'
+                    script {
+                        def scannerHome = tool 'SonarScanner'
+                        sh "${scannerHome}/bin/sonar-scanner"
+                    }
                 }
             }
         }
