@@ -1,5 +1,8 @@
 pipeline {
     agent any
+    tools {
+        scanner 'SonarScanner'
+    }
     stages {
         stage('Checkout') {
             steps {
