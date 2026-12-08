@@ -1,1 +1,1474 @@
-<h1>Hello from Jenkins CI/CD Pipeline!</h1> 
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCore Digital | Modern Digital Product & Strategy Agency</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        accent: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen selection:bg-indigo-600 selection:text-white">
+
+    <!-- ==================== GLOBAL STICKY NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center space-x-3 text-left focus:outline-none group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
+                        N
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">NovaCore</span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-indigo-600 -mt-1">Digital Agency</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Main Navigation">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">Home</button>
+                    <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">About Us</button>
+                    <button onclick="navigateTo('services')" data-nav="services" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">Services</button>
+                    <button onclick="navigateTo('portfolio')" data-nav="portfolio" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">Portfolio</button>
+                    <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">Contact</button>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button onclick="navigateTo('contact')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all duration-200 flex items-center gap-2">
+                        <span>Start a Project</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="flex md:hidden">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="p-3 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none transition-colors">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold">Home</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" data-nav="about" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold">About Us</button>
+            <button onclick="navigateTo('services'); toggleMobileMenu()" data-nav="services" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold">Services</button>
+            <button onclick="navigateTo('portfolio'); toggleMobileMenu()" data-nav="portfolio" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold">Portfolio</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" data-nav="contact" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold">Contact</button>
+            <div class="pt-2">
+                <button onclick="navigateTo('contact'); toggleMobileMenu()" class="w-full py-3.5 rounded-xl bg-indigo-600 text-white font-semibold text-center shadow-sm">
+                    Get Free Consultation
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER (SPA VIEWS) ==================== -->
+    <main id="app-content" class="flex-grow">
+
+        <!-- =====================================================================
+             1. HOME PAGE VIEW
+        ====================================================================== -->
+        <section id="view-home" class="page-view transition-opacity duration-300">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden bg-slate-900 text-white pt-16 pb-24 lg:pt-24 lg:pb-32">
+                <!-- Decorative background glow -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-96 bg-gradient-to-tr from-indigo-600/30 via-emerald-500/20 to-transparent blur-3xl pointer-events-none"></div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <!-- Hero Copy -->
+                        <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/90 border border-slate-700 text-emerald-400 text-xs font-semibold tracking-wide uppercase">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                Next-Gen Digital Product Studio
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                                We craft digital experiences that <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400">scale your brand.</span>
+                            </h1>
+                            <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                                NovaCore Digital partners with ambitious startups and global enterprises to design, engineer, and launch high-converting web platforms and brand identities.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                                <button onclick="navigateTo('contact')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-base shadow-lg shadow-indigo-600/30 transition-all duration-200 flex items-center justify-center gap-2">
+                                    <span>Launch Your Project</span>
+                                    <i class="fa-solid fa-rocket"></i>
+                                </button>
+                                <button onclick="navigateTo('portfolio')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-base transition-all duration-200 flex items-center justify-center gap-2">
+                                    <span>Explore Our Work</span>
+                                    <i class="fa-solid fa-grid-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hero Visual Showcase Card -->
+                        <div class="lg:col-span-5">
+                            <div class="relative rounded-2xl bg-slate-800/80 border border-slate-700/80 p-4 shadow-2xl backdrop-blur-sm">
+                                <img src="https://placehold.co/800x600/1e293b/818cf8?text=NovaCore+Product+Dashboard" 
+                                     onerror="this.src='https://placehold.co/800x600/1e293b/ffffff?text=Digital+Innovation'"
+                                     alt="NovaCore Digital Platform Preview" 
+                                     class="w-full h-auto rounded-xl object-cover shadow-inner">
+                                <!-- Floating Metric Badge -->
+                                <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 bg-white text-slate-900 p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl font-bold">
+                                        <i class="fa-solid fa-arrow-trend-up"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold text-slate-500 uppercase">Avg. Client ROI</p>
+                                        <p class="text-xl font-extrabold text-slate-900">+248% Growth</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Metrics / Stats Bar -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+                <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 sm:p-10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <div class="space-y-1">
+                        <p class="text-3xl sm:text-4xl font-extrabold text-indigo-600">320+</p>
+                        <p class="text-sm font-medium text-slate-500">Projects Delivered</p>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-3xl sm:text-4xl font-extrabold text-slate-900">98%</p>
+                        <p class="text-sm font-medium text-slate-500">Client Retention Rate</p>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-3xl sm:text-4xl font-extrabold text-emerald-600">14+</p>
+                        <p class="text-sm font-medium text-slate-500">Design & Tech Awards</p>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-3xl sm:text-4xl font-extrabold text-slate-900">24/7</p>
+                        <p class="text-sm font-medium text-slate-500">Dedicated Engineering</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Services Overview -->
+            <div class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span class="text-indigo-600 font-bold text-sm uppercase tracking-wider">What We Do Best</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">End-to-End Digital Capabilities</h2>
+                    <p class="text-slate-600 text-lg">From initial discovery and brand architecture to full-stack cloud deployment, we deliver cohesive solutions built for speed.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">UI/UX Product Design</h3>
+                            <p class="text-slate-600 leading-relaxed mb-6">Human-centered interfaces, interactive design systems, and frictionless user journeys crafted to maximize engagement.</p>
+                        </div>
+                        <button onclick="navigateTo('services')" class="inline-flex items-center gap-2 text-indigo-600 font-semibold text-sm hover:text-indigo-800 group">
+                            <span>Learn more</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Full-Stack Web Engineering</h3>
+                            <p class="text-slate-600 leading-relaxed mb-6">Scalable web applications, headless commerce, and enterprise APIs built with modern frameworks and resilient cloud infrastructure.</p>
+                        </div>
+                        <button onclick="navigateTo('services')" class="inline-flex items-center gap-2 text-emerald-600 font-semibold text-sm hover:text-emerald-800 group">
+                            <span>Learn more</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-800 flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-compass-drafting"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Brand Identity & Strategy</h3>
+                            <p class="text-slate-600 leading-relaxed mb-6">Distinctive visual identities, typography systems, and positioning strategies that set market leaders apart from competitors.</p>
+                        </div>
+                        <button onclick="navigateTo('services')" class="inline-flex items-center gap-2 text-slate-800 font-semibold text-sm hover:text-indigo-600 group">
+                            <span>Learn more</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Testimonials -->
+            <div class="bg-slate-100/80 py-20 border-y border-slate-200/60">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Client Success</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Trusted by Industry Leaders</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200/60 space-y-6">
+                            <div class="flex text-amber-400 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 italic leading-relaxed">"NovaCore completely overhauled our SaaS platform. Conversion rates jumped 64% within the first 60 days of launch."</p>
+                            <div class="flex items-center gap-4 pt-2 border-t border-slate-100">
+                                <img src="https://placehold.co/100x100/4f46e5/ffffff?text=ER" alt="Elena Rostova" class="w-12 h-12 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">Elena Rostova</h4>
+                                    <p class="text-xs text-slate-500">VP of Product, FinPulse</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200/60 space-y-6">
+                            <div class="flex text-amber-400 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 italic leading-relaxed">"Their engineering discipline and eye for micro-interactions are unmatched. They felt like an extension of our internal team."</p>
+                            <div class="flex items-center gap-4 pt-2 border-t border-slate-100">
+                                <img src="https://placehold.co/100x100/059669/ffffff?text=MC" alt="Marcus Chen" class="w-12 h-12 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">Marcus Chen</h4>
+                                    <p class="text-xs text-slate-500">CTO, Veloce Logistics</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200/60 space-y-6">
+                            <div class="flex text-amber-400 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 italic leading-relaxed">"From brand identity to our mobile-first storefront, NovaCore delivered ahead of schedule and exceeded every KPI."</p>
+                            <div class="flex items-center gap-4 pt-2 border-t border-slate-100">
+                                <img src="https://placehold.co/100x100/0f172a/ffffff?text=SJ" alt="Sarah Jenkins" class="w-12 h-12 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">Sarah Jenkins</h4>
+                                    <p class="text-xs text-slate-500">Founder, Aura Botanics</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call-to-Action Banner -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="rounded-3xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-slate-900 p-8 sm:p-14 text-white shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="space-y-4 text-center lg:text-left max-w-2xl">
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Ready to build something extraordinary?</h2>
+                        <p class="text-indigo-100 text-lg">Schedule a complimentary 30-minute strategy call with our senior architects and designers.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                        <button onclick="navigateTo('contact')" class="px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base shadow-lg transition-all text-center">
+                            Book Free Strategy Call
+                        </button>
+                        <button onclick="navigateTo('services')" class="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-base backdrop-blur-sm transition-all text-center">
+                            View Pricing Plans
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             2. ABOUT US PAGE VIEW
+        ====================================================================== -->
+        <section id="view-about" class="page-view hidden transition-opacity duration-300">
+            <!-- Page Header -->
+            <div class="bg-slate-900 text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-emerald-400 font-bold text-sm uppercase tracking-widest">Our Story & Culture</span>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold mt-3 mb-6">Designers, Engineers & Problem Solvers</h1>
+                    <p class="text-slate-300 text-lg leading-relaxed">Founded in 2018, NovaCore Digital was built on a simple belief: great software should be as intuitive as it is powerful.</p>
+                </div>
+            </div>
+
+            <!-- Company Story -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+                        <img src="https://placehold.co/800x550/e0e7ff/312e81?text=NovaCore+Collaborative+Studio" 
+                             alt="NovaCore Team Collaborating" 
+                             class="w-full h-auto object-cover">
+                    </div>
+                    <div class="space-y-6">
+                        <span class="text-indigo-600 font-bold text-sm uppercase tracking-wider">Who We Are</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Bridging the gap between bold vision and technical execution.</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            What started as a three-person product studio in San Francisco has grown into a multidisciplinary team of 45+ strategists, UX researchers, full-stack developers, and brand storytellers.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            We reject cookie-cutter templates and bloated agency hierarchies. Instead, we embed small, senior-only squads directly alongside your stakeholders to ship measurable value every single week.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6 pt-4">
+                            <div class="p-4 rounded-xl bg-white border border-slate-200">
+                                <p class="text-2xl font-extrabold text-indigo-600">2018</p>
+                                <p class="text-sm text-slate-500 font-medium">Year Founded</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white border border-slate-200">
+                                <p class="text-2xl font-extrabold text-emerald-600">45+</p>
+                                <p class="text-sm text-slate-500 font-medium">Global Specialists</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission & Vision Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-20">
+                    <div class="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">Our Mission</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            To empower forward-thinking organizations with accessible, high-performing digital products that simplify complex workflows and delight end users at every touchpoint.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">Our Vision</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            To set the global benchmark for digital craftsmanship—where human empathy, sustainable engineering, and aesthetic clarity converge seamlessly.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Core Values -->
+                <div class="mt-24">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <span class="text-indigo-600 font-bold text-sm uppercase tracking-wider">Principles We Live By</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Our Core Values</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 space-y-3">
+                            <span class="text-indigo-600 font-extrabold text-lg">01.</span>
+                            <h4 class="text-lg font-bold text-slate-900">Radical Transparency</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Open communication, honest timelines, and shared Slack channels from day one.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 space-y-3">
+                            <span class="text-emerald-600 font-extrabold text-lg">02.</span>
+                            <h4 class="text-lg font-bold text-slate-900">Obsessive Craft</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Every pixel, animation curve, and database query is tuned for peak quality.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 space-y-3">
+                            <span class="text-indigo-600 font-extrabold text-lg">03.</span>
+                            <h4 class="text-lg font-bold text-slate-900">Outcome Over Output</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">We measure success by your business metrics, not the sheer number of hours billed.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 space-y-3">
+                            <span class="text-emerald-600 font-extrabold text-lg">04.</span>
+                            <h4 class="text-lg font-bold text-slate-900">Continuous Evolution</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">We embrace modern AI, edge computing, and inclusive design standards.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Showcase Grid -->
+                <div class="mt-24">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Leadership</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Meet the Minds Behind NovaCore</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Team Member 1 -->
+                        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all">
+                            <img src="https://placehold.co/400x400/1e293b/ffffff?text=Alex+Mercer" alt="Alex Mercer" class="w-full h-60 object-cover">
+                            <div class="p-6 space-y-2">
+                                <h3 class="font-bold text-lg text-slate-900">Alex Mercer</h3>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">CEO & Co-Founder</p>
+                                <p class="text-sm text-slate-600 pt-1">Former Principal Product Architect with 12+ years scaling B2B SaaS platforms.</p>
+                            </div>
+                        </div>
+
+                        <!-- Team Member 2 -->
+                        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all">
+                            <img src="https://placehold.co/400x400/312e81/ffffff?text=Maya+Lin" alt="Maya Lin" class="w-full h-60 object-cover">
+                            <div class="p-6 space-y-2">
+                                <h3 class="font-bold text-lg text-slate-900">Maya Lin</h3>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Head of Design</p>
+                                <p class="text-sm text-slate-600 pt-1">Award-winning UX director specializing in accessible design systems and brand typography.</p>
+                            </div>
+                        </div>
+
+                        <!-- Team Member 3 -->
+                        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all">
+                            <img src="https://placehold.co/400x400/065f46/ffffff?text=Devon+Brooks" alt="Devon Brooks" class="w-full h-60 object-cover">
+                            <div class="p-6 space-y-2">
+                                <h3 class="font-bold text-lg text-slate-900">Devon Brooks</h3>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">VP of Engineering</p>
+                                <p class="text-sm text-slate-600 pt-1">Cloud infrastructure specialist focused on distributed systems, React, and edge performance.</p>
+                            </div>
+                        </div>
+
+                        <!-- Team Member 4 -->
+                        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all">
+                            <img src="https://placehold.co/400x400/334155/ffffff?text=Sofia+Alvarez" alt="Sofia Alvarez" class="w-full h-60 object-cover">
+                            <div class="p-6 space-y-2">
+                                <h3 class="font-bold text-lg text-slate-900">Sofia Alvarez</h3>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Director of Strategy</p>
+                                <p class="text-sm text-slate-600 pt-1">Growth strategist helping startups align product roadmaps with measurable revenue goals.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. SERVICES PAGE VIEW
+        ====================================================================== -->
+        <section id="view-services" class="page-view hidden transition-opacity duration-300">
+            <!-- Page Header -->
+            <div class="bg-slate-900 text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-indigo-400 font-bold text-sm uppercase tracking-widest">Solutions & Pricing</span>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold mt-3 mb-6">Comprehensive Digital Services</h1>
+                    <p class="text-slate-300 text-lg leading-relaxed">Tailored design, engineering, and growth packages built to accelerate your product roadmap at every stage.</p>
+                </div>
+            </div>
+
+            <!-- Detailed Services Grid -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">UI/UX & Design Systems</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">User research, wireframing, interactive Figma prototypes, and multi-brand component libraries built for consistency.</p>
+                        <ul class="space-y-2 text-sm text-slate-700 pt-2">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> User Journey Mapping</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> WCAG AA Accessibility Audits</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Custom Web Applications</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Responsive, high-speed web apps engineered with React, Next.js, Node.js, and modern cloud databases.</p>
+                        <ul class="space-y-2 text-sm text-slate-700 pt-2">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> SaaS Dashboards & Portals</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> REST & GraphQL API Integration</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">E-Commerce Architecture</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">High-converting headless storefronts with sub-second page loads, custom checkouts, and ERP syncing.</p>
+                        <ul class="space-y-2 text-sm text-slate-700 pt-2">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Shopify Plus & Custom Builds</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Conversion Rate Optimization</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-swatchbook"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Brand Strategy & Identity</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Complete visual identity suites including logo marks, color psychology, voice guidelines, and pitch decks.</p>
+                        <ul class="space-y-2 text-sm text-slate-700 pt-2">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Brand Books & Guidelines</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Market Positioning</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Mobile App Development</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Cross-platform iOS and Android applications delivering native fluidity from a unified codebase.</p>
+                        <ul class="space-y-2 text-sm text-slate-700 pt-2">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> React Native & Flutter</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> App Store Deployment</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">SEO & Performance Tuning</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Core Web Vitals optimization, technical SEO architecture, and analytics instrumentation for sustainable growth.</p>
+                        <ul class="space-y-2 text-sm text-slate-700 pt-2">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> 99+ Lighthouse Speed Scores</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Schema & Technical Audits</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pricing Tiers Section -->
+                <div class="mt-28">
+                    <div class="text-center max-w-2xl mx-auto space-y-4">
+                        <span class="text-indigo-600 font-bold text-sm uppercase tracking-wider">Transparent Retainers</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Flexible Engagement Packages</h2>
+                        <p class="text-slate-600">Predictable pricing with zero hidden fees. Switch between monthly or annual billing to save 20%.</p>
+
+                        <!-- Billing Toggle -->
+                        <div class="pt-4 flex items-center justify-center gap-4">
+                            <span id="billing-monthly-label" class="text-sm font-bold text-slate-900">Monthly</span>
+                            <button id="billing-toggle-btn" onclick="toggleBilling()" aria-label="Toggle Annual Billing" class="relative w-14 h-8 rounded-full bg-indigo-600 p-1 transition-colors focus:outline-none">
+                                <span id="billing-toggle-dot" class="block w-6 h-6 rounded-full bg-white shadow-md transform transition-transform duration-200 translate-x-0"></span>
+                            </button>
+                            <span id="billing-annual-label" class="text-sm font-medium text-slate-500">
+                                Annual <span class="ml-1 inline-block px-2 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-700 rounded-full">Save 20%</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Cards Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-14 items-stretch">
+                        <!-- Starter Tier -->
+                        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900">Starter</h3>
+                                <p class="text-sm text-slate-500 mt-1">Ideal for early-stage startups launching an MVP or marketing site.</p>
+                                <div class="my-6">
+                                    <span class="text-4xl font-extrabold text-slate-900 price-display" data-monthly="$2,400" data-annual="$1,920">$2,400</span>
+                                    <span class="text-slate-500 text-sm font-medium">/ month</span>
+                                </div>
+                                <ul class="space-y-3 text-sm text-slate-600 border-t border-slate-100 pt-6">
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-500"></i> Custom Responsive Website (up to 6 pages)</li>
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-500"></i> Brand Style Guide & UI Kit</li>
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-500"></i> Technical SEO & Analytics Setup</li>
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-500"></i> 2 Rounds of Revisions per Sprint</li>
+                                </ul>
+                            </div>
+                            <button onclick="selectPlan('Starter')" class="mt-8 w-full py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-sm transition-colors">
+                                Choose Starter
+                            </button>
+                        </div>
+
+                        <!-- Professional Tier (Highlighted) -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-8 border-2 border-indigo-500 shadow-2xl flex flex-col justify-between relative">
+                            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-500 to-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow">
+                                Most Popular
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Professional</h3>
+                                <p class="text-sm text-slate-400 mt-1">For growing companies scaling digital products and conversion funnels.</p>
+                                <div class="my-6">
+                                    <span class="text-4xl font-extrabold text-white price-display" data-monthly="$4,900" data-annual="$3,920">$4,900</span>
+                                    <span class="text-slate-400 text-sm font-medium">/ month</span>
+                                </div>
+                                <ul class="space-y-3 text-sm text-slate-300 border-t border-slate-800 pt-6">
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-400"></i> Full-Stack Web App or E-Commerce</li>
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-400"></i> Complete Figma Design System</li>
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-400"></i> Dedicated Product Designer & Engineer</li>
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-400"></i> Weekly Strategy & Sprint Demos</li>
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-400"></i> Priority Slack Channel Support</li>
+                                </ul>
+                            </div>
+                            <button onclick="selectPlan('Professional')" class="mt-8 w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition-colors">
+                                Get Started with Pro
+                            </button>
+                        </div>
+
+                        <!-- Enterprise Tier -->
+                        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900">Enterprise</h3>
+                                <p class="text-sm text-slate-500 mt-1">Dedicated cross-functional product squad for mission-critical systems.</p>
+                                <div class="my-6">
+                                    <span class="text-4xl font-extrabold text-slate-900 price-display" data-monthly="$9,500" data-annual="$7,600">$9,500</span>
+                                    <span class="text-slate-500 text-sm font-medium">/ month</span>
+                                </div>
+                                <ul class="space-y-3 text-sm text-slate-600 border-t border-slate-100 pt-6">
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-500"></i> Multi-Platform Web & Mobile Engineering</li>
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-500"></i> Custom Cloud Architecture & DevOps</li>
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-500"></i> 24/7 SLA Monitoring & Security Audits</li>
+                                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-500"></i> Dedicated Technical Project Manager</li>
+                                </ul>
+                            </div>
+                            <button onclick="selectPlan('Enterprise')" class="mt-8 w-full py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors">
+                                Contact Enterprise Sales
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive FAQ Accordion -->
+                <div class="mt-28 max-w-3xl mx-auto">
+                    <div class="text-center mb-12">
+                        <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Got Questions?</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Frequently Asked Questions</h2>
+                    </div>
+
+                    <div class="space-y-4" id="faq-container">
+                        <!-- FAQ 1 -->
+                        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                            <button onclick="toggleFaq(0)" class="w-full px-6 py-5 text-left flex justify-between items-center font-bold text-slate-900 hover:bg-slate-50 transition-colors">
+                                <span>How quickly can we kick off a new project?</span>
+                                <i id="faq-icon-0" class="fa-solid fa-chevron-down text-indigo-600 transition-transform duration-200"></i>
+                            </button>
+                            <div id="faq-content-0" class="hidden px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                                Most projects kick off within 5 to 7 business days after our initial discovery workshop. We immediately set up your shared workspace, sprint board, and design repository so progress is visible from day one.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                            <button onclick="toggleFaq(1)" class="w-full px-6 py-5 text-left flex justify-between items-center font-bold text-slate-900 hover:bg-slate-50 transition-colors">
+                                <span>Do we own 100% of the source code and design files?</span>
+                                <i id="faq-icon-1" class="fa-solid fa-chevron-down text-indigo-600 transition-transform duration-200"></i>
+                            </button>
+                            <div id="faq-content-1" class="hidden px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                                Yes, unconditionally. Upon milestone completion, all intellectual property, Git repositories, Figma design systems, and documentation belong entirely to your organization.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                            <button onclick="toggleFaq(2)" class="w-full px-6 py-5 text-left flex justify-between items-center font-bold text-slate-900 hover:bg-slate-50 transition-colors">
+                                <span>Can we upgrade, pause, or cancel our monthly retainer?</span>
+                                <i id="faq-icon-2" class="fa-solid fa-chevron-down text-indigo-600 transition-transform duration-200"></i>
+                            </button>
+                            <div id="faq-content-2" class="hidden px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                                Absolutely. Monthly plans are flexible—you can scale up for a major product launch or pause/cancel with 14 days' notice prior to your next billing cycle.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                            <button onclick="toggleFaq(3)" class="w-full px-6 py-5 text-left flex justify-between items-center font-bold text-slate-900 hover:bg-slate-50 transition-colors">
+                                <span>Do you provide post-launch maintenance and hosting support?</span>
+                                <i id="faq-icon-3" class="fa-solid fa-chevron-down text-indigo-600 transition-transform duration-200"></i>
+                            </button>
+                            <div id="faq-content-3" class="hidden px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                                Yes! Every launch includes 30 days of complimentary hypercare bug fixes and performance monitoring. Afterward, you can opt into our lightweight maintenance retainers for continuous security updates.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. PORTFOLIO / PROJECTS PAGE VIEW
+        ====================================================================== -->
+        <section id="view-portfolio" class="page-view hidden transition-opacity duration-300">
+            <!-- Page Header -->
+            <div class="bg-slate-900 text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-emerald-400 font-bold text-sm uppercase tracking-widest">Selected Case Studies</span>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold mt-3 mb-6">Work That Drives Measurable Impact</h1>
+                    <p class="text-slate-300 text-lg leading-relaxed">Explore how we partner with visionary teams across fintech, healthcare, e-commerce, and SaaS.</p>
+                </div>
+            </div>
+
+            <!-- Filterable Gallery -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3 mb-12" role="tablist" aria-label="Portfolio Categories">
+                    <button onclick="filterPortfolio('All')" data-filter="All" class="portfolio-filter-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm">
+                        All Projects
+                    </button>
+                    <button onclick="filterPortfolio('Web Design')" data-filter="Web Design" class="portfolio-filter-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                        Web Design
+                    </button>
+                    <button onclick="filterPortfolio('Branding')" data-filter="Branding" class="portfolio-filter-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                        Branding
+                    </button>
+                    <button onclick="filterPortfolio('Development')" data-filter="Development" class="portfolio-filter-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                        Development
+                    </button>
+                </div>
+
+                <!-- Projects Grid (Populated via JS for clean filtering & modal binding) -->
+                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Rendered dynamically by renderPortfolio() -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. CONTACT PAGE VIEW
+        ====================================================================== -->
+        <section id="view-contact" class="page-view hidden transition-opacity duration-300">
+            <!-- Page Header -->
+            <div class="bg-slate-900 text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-indigo-400 font-bold text-sm uppercase tracking-widest">Get In Touch</span>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold mt-3 mb-6">Let’s Build Your Next Big Thing</h1>
+                    <p class="text-slate-300 text-lg leading-relaxed">Tell us about your timeline, goals, and challenges. Our senior team responds within one business day.</p>
+                </div>
+            </div>
+
+            <!-- Contact Grid: Form + Company Info & Map -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <!-- Interactive Contact Form (7 cols) -->
+                    <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
+                        <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Send Us a Project Brief</h2>
+                        <p class="text-slate-500 text-sm mb-8">Fields marked with <span class="text-rose-500">*</span> are required.</p>
+
+                        <!-- Submission Success Banner (Hidden by default) -->
+                        <div id="contact-success-alert" class="hidden mb-8 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
+                            <div class="flex items-center gap-3 font-bold text-lg text-emerald-700">
+                                <i class="fa-solid fa-circle-check text-2xl"></i>
+                                <span>Inquiry Received!</span>
+                            </div>
+                            <p id="contact-success-text" class="text-sm text-emerald-800 leading-relaxed"></p>
+                            <button onclick="resetContactForm()" class="mt-2 inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 underline hover:text-emerald-900">
+                                Send another message
+                            </button>
+                        </div>
+
+                        <form id="contact-form" novalidate class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <!-- Full Name -->
+                                <div>
+                                    <label for="contact-name" class="block text-sm font-semibold text-slate-700 mb-2">Full Name <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="contact-name" name="name" placeholder="Jane Doe" required
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none transition-all text-sm">
+                                    <p id="error-name" class="hidden text-xs text-rose-600 font-medium mt-1.5">Please enter your full name.</p>
+                                </div>
+
+                                <!-- Email Address -->
+                                <div>
+                                    <label for="contact-email" class="block text-sm font-semibold text-slate-700 mb-2">Work Email <span class="text-rose-500">*</span></label>
+                                    <input type="email" id="contact-email" name="email" placeholder="jane@company.com" required
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none transition-all text-sm">
+                                    <p id="error-email" class="hidden text-xs text-rose-600 font-medium mt-1.5">Please enter a valid email address.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <!-- Service Interest -->
+                                <div>
+                                    <label for="contact-service" class="block text-sm font-semibold text-slate-700 mb-2">Service Needed</label>
+                                    <select id="contact-service" name="service"
+                                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none transition-all text-sm bg-white">
+                                        <option value="Full-Stack Web Engineering">Full-Stack Web Engineering</option>
+                                        <option value="UI/UX Product Design">UI/UX Product Design</option>
+                                        <option value="Brand Identity & Strategy">Brand Identity & Strategy</option>
+                                        <option value="E-Commerce Platform">E-Commerce Platform</option>
+                                        <option value="Retainer Package">Monthly Retainer Package</option>
+                                    </select>
+                                </div>
+
+                                <!-- Estimated Budget -->
+                                <div>
+                                    <label for="contact-budget" class="block text-sm font-semibold text-slate-700 mb-2">Estimated Budget</label>
+                                    <select id="contact-budget" name="budget"
+                                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none transition-all text-sm bg-white">
+                                        <option value="$5k - $15k">$5,000 – $15,000</option>
+                                        <option value="$15k - $35k" selected>$15,000 – $35,000</option>
+                                        <option value="$35k - $75k">$35,000 – $75,000</option>
+                                        <option value="$75k+">$75,000+</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Project Details -->
+                            <div>
+                                <label for="contact-message" class="block text-sm font-semibold text-slate-700 mb-2">Project Details <span class="text-rose-500">*</span></label>
+                                <textarea id="contact-message" name="message" rows="5" placeholder="Tell us about your project goals, target launch date, and key features..." required
+                                          class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none transition-all text-sm"></textarea>
+                                <p id="error-message" class="hidden text-xs text-rose-600 font-medium mt-1.5">Please provide a brief description (at least 15 characters).</p>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2">
+                                <span>Send Message</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Company Contact Details & Styled Map Placeholder (5 cols) -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                            <h3 class="text-xl font-bold text-slate-900">Direct Contact Information</h3>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Headquarters Studio</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">548 Market Street, Suite 41200<br>San Francisco, CA 94104</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Email Inquiries</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">hello@novacoredigital.io<br>careers@novacoredigital.io</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Phone & WhatsApp</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">+1 (415) 890-4321</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Business Hours</h4>
+                                    <p class="text-sm text-slate-600 mt-0.5">Mon – Fri: 9:00 AM – 6:30 PM (PST)<br>Weekend: Emergency Enterprise SLA Only</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Styled Interactive Location Map Card -->
+                        <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 h-64 flex items-center justify-center group">
+                            <img src="https://placehold.co/800x500/1e293b/64748b?text=San+Francisco+Financial+District+Map" 
+                                 alt="San Francisco Office Map" 
+                                 class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                            <div class="relative z-10 text-center p-6">
+                                <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center mx-auto mb-3 shadow-lg animate-bounce">
+                                    <i class="fa-solid fa-location-pin text-xl"></i>
+                                </div>
+                                <p class="text-white font-bold text-base">NovaCore Digital HQ</p>
+                                <p class="text-slate-300 text-xs mt-1">548 Market St, San Francisco</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== GLOBAL RICH FOOTER ==================== -->
+    <footer class="bg-slate-950 text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
+                <!-- Brand & Bio (4 cols) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <button onclick="navigateTo('home')" class="flex items-center space-x-3 text-left focus:outline-none">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-white font-extrabold text-lg">
+                            N
+                        </div>
+                        <span class="text-xl font-extrabold text-white tracking-tight">NovaCore Digital</span>
+                    </button>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        We design and engineer resilient digital products, scalable web platforms, and memorable brands for forward-looking companies worldwide.
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <button onclick="showToast('Opening NovaCore on X (Twitter)')" aria-label="Twitter" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-indigo-600 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </button>
+                        <button onclick="showToast('Opening NovaCore on LinkedIn')" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-indigo-600 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </button>
+                        <button onclick="showToast('Opening NovaCore on GitHub')" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-indigo-600 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-github"></i>
+                        </button>
+                        <button onclick="showToast('Opening NovaCore on Dribbble')" aria-label="Dribbble" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-indigo-600 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-dribbble"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Links (2 cols) -->
+                <div class="lg:col-span-2 space-y-4">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Company</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="navigateTo('home')" class="hover:text-emerald-400 transition-colors">Home</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-emerald-400 transition-colors">About Us</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-emerald-400 transition-colors">Services & Pricing</button></li>
+                        <li><button onclick="navigateTo('portfolio')" class="hover:text-emerald-400 transition-colors">Portfolio</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-emerald-400 transition-colors">Contact</button></li>
+                    </ul>
+                </div>
+
+                <!-- Capabilities Links (2 cols) -->
+                <div class="lg:col-span-2 space-y-4">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Expertise</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="navigateTo('services')" class="hover:text-indigo-400 transition-colors">UI/UX Design</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-indigo-400 transition-colors">Web Engineering</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-indigo-400 transition-colors">Brand Strategy</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-indigo-400 transition-colors">Headless Commerce</button></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Signup (4 cols) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Product & Design Digest</h4>
+                    <p class="text-sm text-slate-400">Join 12,000+ founders and product leaders receiving bi-weekly insights on UI craft and web architecture.</p>
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2">
+                        <input type="email" id="newsletter-email" required placeholder="Enter your email"
+                               class="flex-grow px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 text-sm focus:border-indigo-500 outline-none">
+                        <button type="submit" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition-colors shrink-0">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Legal Bar -->
+            <div class="mt-14 pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 NovaCore Digital Inc. All rights reserved.</p>
+                <div class="flex items-center space-x-6">
+                    <button onclick="openLegalModal('privacy')" class="hover:text-slate-300 transition-colors">Privacy Policy</button>
+                    <button onclick="openLegalModal('terms')" class="hover:text-slate-300 transition-colors">Terms of Service</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PORTFOLIO PROJECT DETAIL MODAL ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 transform transition-all max-h-[90vh] flex flex-col">
+            <div class="relative">
+                <img id="modal-project-img" src="" alt="Project Preview" class="w-full h-64 sm:h-72 object-cover">
+                <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="modal-project-category" class="absolute bottom-4 left-4 px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold uppercase tracking-wider shadow"></span>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+                <div class="flex flex-wrap justify-between items-start gap-2">
+                    <h3 id="modal-project-title" class="text-2xl font-extrabold text-slate-900"></h3>
+                    <span id="modal-project-client" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600"></span>
+                </div>
+                <p id="modal-project-desc" class="text-slate-600 text-sm leading-relaxed"></p>
+                
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+                        <p class="text-xs font-bold uppercase text-emerald-700">Key Outcome</p>
+                        <p id="modal-project-result" class="text-base font-extrabold text-slate-900 mt-1"></p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-xs font-bold uppercase text-slate-500">Tech & Tools</p>
+                        <p id="modal-project-stack" class="text-sm font-semibold text-slate-800 mt-1"></p>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex flex-col sm:flex-row justify-end gap-3 border-t border-slate-100">
+                    <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+                        Close Preview
+                    </button>
+                    <button onclick="closeProjectModal(); navigateTo('contact')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
+                        Build Similar Project
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LEGAL (PRIVACY / TERMS) MODAL ==================== -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 max-h-[85vh] flex flex-col">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                <h3 id="legal-modal-title" class="text-xl font-extrabold text-slate-900"></h3>
+                <button onclick="closeLegalModal()" aria-label="Close Legal Modal" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="legal-modal-body" class="text-sm text-slate-600 space-y-4 overflow-y-auto leading-relaxed pr-1"></div>
+            <div class="pt-4 border-t border-slate-100 text-right">
+                <button onclick="closeLegalModal()" class="px-6 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800">
+                    I Understand
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION BOX ==================== -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 text-sm font-medium transition-all">
+        <i class="fa-solid fa-circle-info text-emerald-400"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. DATA REPOSITORY (Portfolio Projects & Legal Copy)
+        // ---------------------------------------------------------------------
+        const projectsData = [
+            {
+                id: 1,
+                title: "FinPulse Analytics Cloud",
+                category: "Development",
+                client: "FinPulse Inc.",
+                image: "https://placehold.co/800x550/312e81/ffffff?text=FinPulse+SaaS+Platform",
+                summary: "A real-time treasury and cash-flow forecasting dashboard built for mid-market CFOs.",
+                description: "We architected a high-throughput React and Node.js analytics platform capable of processing millions of ledger transactions in sub-second intervals, complete with role-based permissions and automated anomaly alerts.",
+                result: "+64% User Activation Rate",
+                stack: "React, TypeScript, Tailwind, GraphQL"
+            },
+            {
+                id: 2,
+                title: "Aura Botanics Rebrand & Store",
+                category: "Branding",
+                client: "Aura Skincare",
+                image: "https://placehold.co/800x550/065f46/ffffff?text=Aura+Botanics+Identity",
+                summary: "Holistic brand identity, sustainable packaging system, and editorial visual language.",
+                description: "NovaCore crafted an organic yet modern brand system for Aura Botanics, unifying custom serif typography, tactile packaging guidelines, and a cohesive digital art direction.",
+                result: "3.2x Direct-to-Consumer Sales",
+                stack: "Brand Strategy, Typography, Packaging"
+            },
+            {
+                id: 3,
+                title: "Veloce Freight Portal",
+                category: "Web Design",
+                client: "Veloce Global Logistics",
+                image: "https://placehold.co/800x550/1e293b/38bdf8?text=Veloce+UX+Design+System",
+                summary: "End-to-end UX overhaul and multi-platform design system for global supply chain tracking.",
+                description: "We conducted 30+ operator interviews to streamline complex customs and container tracking workflows into an intuitive, dark-mode-ready enterprise interface.",
+                result: "-42% Support Ticket Volume",
+                stack: "Figma, Design Tokens, UX Research"
+            },
+            {
+                id: 4,
+                title: "Kinetix Fitness Mobile App",
+                category: "Development",
+                client: "Kinetix Labs",
+                image: "https://placehold.co/800x550/4f46e5/ffffff?text=Kinetix+Mobile+App",
+                summary: "Cross-platform biometric workout companion with live wearable synchronization.",
+                description: "Engineered a responsive mobile application integrating Apple HealthKit and Garmin APIs to deliver adaptive training plans and real-time heart-rate zone coaching.",
+                result: "4.9★ App Store Rating (50k+ Reviews)",
+                stack: "React Native, Node.js, WebSockets"
+            },
+            {
+                id: 5,
+                title: "Solstice Clean Energy Web",
+                category: "Web Design",
+                client: "Solstice Solar",
+                image: "https://placehold.co/800x550/047857/ffffff?text=Solstice+Interactive+Web",
+                summary: "Interactive solar savings calculator and residential onboarding experience.",
+                description: "Designed an engaging, conversion-focused web experience featuring an interactive roof-estimator tool that guides homeowners from quote to installation in minutes.",
+                result: "+115% Qualified Lead Conversions",
+                stack: "UI Design, Interactive Prototyping, Webflow"
+            },
+            {
+                id: 6,
+                title: "Lumina AI Studio Identity",
+                category: "Branding",
+                client: "Lumina Creative AI",
+                image: "https://placehold.co/800x550/0f172a/a5b4fc?text=Lumina+AI+Brand+System",
+                summary: "Dynamic generative brand mark, motion identity, and developer documentation theme.",
+                description: "Created a futuristic, modular visual identity for an AI video synthesis startup, bridging enterprise trust with creative studio energy.",
+                result: "$18M Series A Launch Identity",
+                stack: "Identity Design, Motion Guidelines, UI Kit"
+            }
+        ];
+
+        const legalContent = {
+            privacy: {
+                title: "Privacy Policy",
+                body: `
+                    <p><strong>Effective Date:</strong> January 1, 2026</p>
+                    <p>NovaCore Digital Inc. ("we," "our," or "us") respects your privacy and is committed to protecting personal data shared through our website and services.</p>
+                    <p><strong>1. Information We Collect:</strong> When you submit a project inquiry or subscribe to our newsletter, we collect contact information such as your name, work email address, and project specifications.</p>
+                    <p><strong>2. How We Use Information:</strong> We use your details solely to respond to inquiries, prepare project proposals, and deliver requested product insights. We never sell or rent your personal information to third parties.</p>
+                    <p><strong>3. Data Security:</strong> All form submissions are encrypted in transit and stored within SOC-2 compliant infrastructure.</p>
+                `
+            },
+            terms: {
+                title: "Terms of Service",
+                body: `
+                    <p><strong>Effective Date:</strong> January 1, 2026</p>
+                    <p>Welcome to NovaCore Digital. By accessing our website or engaging our agency services, you agree to the following terms:</p>
+                    <p><strong>1. Intellectual Property:</strong> All visual assets, copy, and code samples displayed on this website are the property of NovaCore Digital Inc. Client deliverables are governed by executed Master Services Agreements (MSA).</p>
+                    <p><strong>2. Project Engagements:</strong> Retainer and fixed-scope engagements commence upon mutual sign-off of the Statement of Work and initial deposit receipt.</p>
+                    <p><strong>3. Limitation of Liability:</strong> Information on this site is provided for general informational purposes and does not constitute a binding offer until formalized in writing.</p>
+                `
+            }
+        };
+
+        // ---------------------------------------------------------------------
+        // 2. SPA NAVIGATION & VIEW SWITCHING
+        // ---------------------------------------------------------------------
+        let currentView = 'home';
+
+        function navigateTo(viewName) {
+            const views = document.querySelectorAll('.page-view');
+            const targetView = document.getElementById(`view-${viewName}`);
+            if (!targetView) return;
+
+            // Hide all views
+            views.forEach(v => {
+                v.classList.add('hidden');
+            });
+
+            // Show target view
+            targetView.classList.remove('hidden');
+            currentView = viewName;
+
+            // Update active nav states (Desktop & Mobile)
+            updateActiveNavLinks(viewName);
+
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateActiveNavLinks(activeView) {
+            // Desktop nav links
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.nav === activeView) {
+                    btn.classList.add('bg-indigo-50', 'text-indigo-600');
+                    btn.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
+                } else {
+                    btn.classList.remove('bg-indigo-50', 'text-indigo-600');
+                    btn.classList.add('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
+                }
+            });
+
+            // Mobile nav links
+            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+                if (btn.dataset.nav === activeView) {
+                    btn.classList.add('bg-indigo-50', 'text-indigo-600');
+                    btn.classList.remove('text-slate-700', 'hover:bg-slate-100');
+                } else {
+                    btn.classList.remove('bg-indigo-50', 'text-indigo-600');
+                    btn.classList.add('text-slate-700', 'hover:bg-slate-100');
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = menu.classList.contains('hidden');
+
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. SERVICES PAGE: PRICING TOGGLE & FAQ ACCORDION
+        // ---------------------------------------------------------------------
+        let isAnnualBilling = false;
+
+        function toggleBilling() {
+            isAnnualBilling = !isAnnualBilling;
+            const dot = document.getElementById('billing-toggle-dot');
+            const monthlyLabel = document.getElementById('billing-monthly-label');
+            const annualLabel = document.getElementById('billing-annual-label');
+            const priceElements = document.querySelectorAll('.price-display');
+
+            if (isAnnualBilling) {
+                dot.classList.remove('translate-x-0');
+                dot.classList.add('translate-x-6');
+                annualLabel.classList.replace('text-slate-500', 'text-slate-900');
+                annualLabel.classList.replace('font-medium', 'font-bold');
+                monthlyLabel.classList.replace('text-slate-900', 'text-slate-500');
+                monthlyLabel.classList.replace('font-bold', 'font-medium');
+            } else {
+                dot.classList.remove('translate-x-6');
+                dot.classList.add('translate-x-0');
+                monthlyLabel.classList.replace('text-slate-500', 'text-slate-900');
+                monthlyLabel.classList.replace('font-medium', 'font-bold');
+                annualLabel.classList.replace('text-slate-900', 'text-slate-500');
+                annualLabel.classList.replace('font-bold', 'font-medium');
+            }
+
+            priceElements.forEach(el => {
+                el.textContent = isAnnualBilling ? el.dataset.annual : el.dataset.monthly;
+            });
+        }
+
+        function selectPlan(planName) {
+            navigateTo('contact');
+            const serviceSelect = document.getElementById('contact-service');
+            const messageBox = document.getElementById('contact-message');
+            if (serviceSelect) serviceSelect.value = 'Retainer Package';
+            if (messageBox) {
+                const billingCycle = isAnnualBilling ? 'Annual' : 'Monthly';
+                messageBox.value = `Hi NovaCore team, we are interested in the ${planName} Retainer Plan (${billingCycle} billing). Let's schedule an intro call!`;
+            }
+            showToast(`${planName} plan selected — complete your details below.`);
+        }
+
+        function toggleFaq(index) {
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            const isHidden = content.classList.contains('hidden');
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. PORTFOLIO PAGE: FILTERING & PROJECT DETAIL MODAL
+        // ---------------------------------------------------------------------
+        function renderPortfolio(filterCategory = 'All') {
+            const grid = document.getElementById('portfolio-grid');
+            if (!grid) return;
+
+            const filtered = filterCategory === 'All'
+                ? projectsData
+                : projectsData.filter(p => p.category === filterCategory);
+
+            grid.innerHTML = filtered.map(project => `
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative overflow-hidden h-56 bg-slate-100">
+                            <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-white text-xs font-bold">
+                                ${project.category}
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">${project.client}</p>
+                            <h3 class="text-xl font-bold text-slate-900">${project.title}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">${project.summary}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100 mt-4">
+                        <span class="text-xs font-bold text-emerald-600">${project.result}</span>
+                        <button onclick="openProjectModal(${project.id})" class="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 hover:text-indigo-600 transition-colors">
+                            <span>Case Study</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterPortfolio(category) {
+            // Update active button styling
+            document.querySelectorAll('.portfolio-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'portfolio-filter-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'portfolio-filter-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200';
+                }
+            });
+
+            renderPortfolio(category);
+        }
+
+        function openProjectModal(projectId) {
+            const project = projectsData.find(p => p.id === projectId);
+            if (!project) return;
+
+            document.getElementById('modal-project-img').src = project.image;
+            document.getElementById('modal-project-category').textContent = project.category;
+            document.getElementById('modal-project-title').textContent = project.title;
+            document.getElementById('modal-project-client').textContent = `Client: ${project.client}`;
+            document.getElementById('modal-project-desc').textContent = project.description;
+            document.getElementById('modal-project-result').textContent = project.result;
+            document.getElementById('modal-project-stack').textContent = project.stack;
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. CONTACT FORM VALIDATION & INTERACTIVE FEEDBACK
+        // ---------------------------------------------------------------------
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('contact-name');
+            const emailInput = document.getElementById('contact-email');
+            const messageInput = document.getElementById('contact-message');
+            const serviceInput = document.getElementById('contact-service');
+
+            const errName = document.getElementById('error-name');
+            const errEmail = document.getElementById('error-email');
+            const errMessage = document.getElementById('error-message');
+
+            let isValid = true;
+
+            // Validate Name
+            if (nameInput.value.trim().length < 2) {
+                errName.classList.remove('hidden');
+                nameInput.classList.add('border-rose-500');
+                isValid = false;
+            } else {
+                errName.classList.add('hidden');
+                nameInput.classList.remove('border-rose-500');
+            }
+
+            // Validate Email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput.value.trim())) {
+                errEmail.classList.remove('hidden');
+                emailInput.classList.add('border-rose-500');
+                isValid = false;
+            } else {
+                errEmail.classList.add('hidden');
+                emailInput.classList.remove('border-rose-500');
+            }
+
+            // Validate Message
+            if (messageInput.value.trim().length < 15) {
+                errMessage.classList.remove('hidden');
+                messageInput.classList.add('border-rose-500');
+                isValid = false;
+            } else {
+                errMessage.classList.add('hidden');
+                messageInput.classList.remove('border-rose-500');
+            }
+
+            if (!isValid) return;
+
+            // Display instant submission confirmation
+            const successAlert = document.getElementById('contact-success-alert');
+            const successText = document.getElementById('contact-success-text');
+            successText.textContent = `Thank you, ${nameInput.value.trim()}! We have received your inquiry regarding ${serviceInput.value}. A senior strategist will reach out to ${emailInput.value.trim()} within 24 hours.`;
+
+            this.classList.add('hidden');
+            successAlert.classList.remove('hidden');
+            showToast('Project brief submitted successfully!');
+        });
+
+        function resetContactForm() {
+            const form = document.getElementById('contact-form');
+            const successAlert = document.getElementById('contact-success-alert');
+            form.reset();
+            successAlert.classList.add('hidden');
+            form.classList.remove('hidden');
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. NEWSLETTER, LEGAL MODALS & TOAST NOTIFICATIONS
+        // ---------------------------------------------------------------------
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailField = document.getElementById('newsletter-email');
+            if (emailField.value.trim()) {
+                showToast(`Subscribed ${emailField.value.trim()} to NovaCore Digest!`);
+                emailField.value = '';
+            }
+        });
+
+        function openLegalModal(type) {
+            const data = legalContent[type];
+            if (!data) return;
+            document.getElementById('legal-modal-title').textContent = data.title;
+            document.getElementById('legal-modal-body').innerHTML = data.body;
+
+            const modal = document.getElementById('legal-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // Close modals on backdrop click or Escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeLegalModal();
+            }
+        });
+
+        document.getElementById('project-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeProjectModal();
+        });
+
+        document.getElementById('legal-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeLegalModal();
+        });
+
+        // ---------------------------------------------------------------------
+        // 7. INITIALIZE APPLICATION ON LOAD
+        // ---------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            updateActiveNavLinks('home');
+            renderPortfolio('All');
+        });
+    </script>
+</body>
+</html>
